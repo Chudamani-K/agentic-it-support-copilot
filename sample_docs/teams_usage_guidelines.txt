@@ -1,0 +1,28 @@
+# Microsoft Teams Usage Guidelines
+
+Owner: Collaboration Services. Version 1.4.
+
+## Purpose
+
+Microsoft Teams is the standard tool for chat, meetings and file collaboration. Use Teams chat for quick questions and email for formal communication with external parties.
+
+## Joining and hosting meetings
+
+- Join from the calendar invite using the Join button. Test your microphone and camera in the pre-join screen.
+- Meeting recordings are stored in OneDrive for the organizer and expire after 60 days.
+- Do not share confidential documents in meetings that include external guests.
+
+## Common Teams problems
+
+1. Teams will not sign in: sign out completely, close Teams from the system tray, then reopen and sign in. Make sure you have approved the MFA prompt.
+2. Microphone or camera not detected: check Settings, Devices, and select the correct device. Close other apps that use the camera.
+3. Teams is slow or shows old messages: clear the Teams cache. Close Teams, delete the cache folder in %appdata%\Microsoft\Teams, and restart.
+4. Calls drop on Wi-Fi: move closer to the access point, or use a wired dock connection.
+
+## Internal procedure for Teams outages
+
+If many colleagues report that Teams is not working, do not open individual tickets. Check the Northwind IT status page, then the Microsoft 365 service health page. The Service Desk posts an incident notice in the IT Announcements channel within 15 minutes of confirming an outage. Use phone calls or email until it is resolved.
+
+## Etiquette
+
+Set your status accurately, use channels instead of long private group chats, and respect Do Not Disturb. Do not use Teams for payment card numbers or passwords.

@@ -1,0 +1,40 @@
+# Northwind VPN Connection Guide
+
+Document owner: IT Infrastructure. Applies to all employees using company laptops.
+
+## Overview
+
+Northwind uses the GlobalConnect VPN client to reach internal systems from outside the office. The VPN gateway address is vpn.northwind.example. You must have multi-factor authentication (MFA) enrolled before you can connect.
+
+## Connecting from Windows
+
+1. Open the GlobalConnect client from the Start menu.
+2. Enter vpn.northwind.example in the server field and select Connect.
+3. Sign in with your Northwind email address and your network password.
+4. Approve the sign-in prompt in the Authenticator app on your phone.
+5. Wait for the status to show Connected. A lock icon appears in the system tray.
+
+If the client is missing, install it from the Software Center (see the Software Installation Procedures document).
+
+## Connecting from macOS
+
+1. Open GlobalConnect from the Applications folder.
+2. Enter vpn.northwind.example and select Connect.
+3. Sign in with your Northwind email address and network password.
+4. Approve the Authenticator prompt.
+5. Allow the network extension when macOS asks for permission (first time only).
+
+## Troubleshooting VPN errors
+
+| Error code | Meaning | What to do |
+|---|---|---|
+| GC-4001 | Authentication failed | Check your password, then retry. After three failures the account locks for 15 minutes. |
+| GC-4012 | MFA approval timed out | Retry and approve the prompt within 60 seconds. |
+| GC-5003 | Gateway unreachable | Check your home internet, then try a different network such as a phone hotspot. |
+| GC-6100 | Client certificate expired | Restart the client. If it persists, open a ticket with the Service Desk. |
+
+If you see GC-5003 on every network, the gateway may be down. Check the IT status page before opening a ticket.
+
+## Split tunneling
+
+Split tunneling is disabled. All traffic goes through the VPN while connected, so streaming services may be slow. Disconnect the VPN for personal browsing.

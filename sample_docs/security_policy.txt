@@ -1,0 +1,27 @@
+# Information Security Policy Summary
+
+Version 5.0. Owner: Chief Information Security Officer.
+
+## Data classification
+
+Northwind classifies information as Public, Internal, or Confidential. Internal is the default. Confidential data includes customer personal data, financial results before publication, and security architecture. Confidential data may be stored only on approved company systems.
+
+## Acceptable use
+
+Company devices are for business use with reasonable personal use. Do not install unapproved software, disable security tools, or connect unknown USB drives. Report suspicious emails with the Report Phishing button in Outlook.
+
+## Remote work
+
+Use the VPN when connecting to internal systems from outside the office. Do not use public computers for company work. Lock your screen whenever you step away. Do not let family members use your company laptop.
+
+## Reporting a security incident
+
+Report suspected incidents to security@northwind.example or call the Service Desk on extension 5000 at any time. Report lost devices, phishing clicks, and unexpected MFA prompts immediately. You will not be penalized for reporting in good faith.
+
+## Data sharing
+
+Share files through approved platforms only. External sharing requires a business reason and a link that expires. Never send confidential data to personal email accounts.
+
+## Policy exceptions
+
+Requests for exceptions must be approved by the CISO in writing. Exceptions expire after 12 months.

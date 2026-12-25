@@ -1,0 +1,31 @@
+# Software Installation Procedures
+
+Owner: End User Computing. Applies to Windows and macOS company laptops.
+
+## Approved software
+
+Approved applications are published in the Software Center (Windows) or Self Service (macOS). Install from there whenever possible. It installs silently and keeps the application patched.
+
+## Installing from Software Center on Windows
+
+1. Open Software Center from the Start menu.
+2. Search for the application name, such as Microsoft Teams or GlobalConnect VPN.
+3. Select Install.
+4. Wait for the status to change to Installed. Large applications can take up to 20 minutes.
+5. Restart the computer if Software Center asks you to.
+
+## Software that is not listed
+
+Submit a Software Request in the service portal with a business reason and your manager's approval. Security reviews each request, which takes about five business days. Do not download installers from the internet. Local administrator rights are not granted for personal installs.
+
+## Installation error codes
+
+| Code | Meaning | Action |
+|---|---|---|
+| 0x80070005 | Access denied | Restart the computer and retry. If it persists, open a ticket. |
+| 0x80070643 | Installation failed | Free at least 5 GB of disk space and retry. |
+| 0x87D00607 | Content not yet downloaded | Wait 15 minutes and retry. The package is still syncing. |
+
+## Uninstalling
+
+Open Software Center, select the Installed tab, choose the application, and select Uninstall. Licenses are returned to the pool automatically.

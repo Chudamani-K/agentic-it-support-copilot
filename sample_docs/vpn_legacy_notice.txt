@@ -1,0 +1,11 @@
+# VPN Client Migration Notice (2023)
+
+Status: SUPERSEDED. Retained for history. This notice describes the retired client.
+
+## Retired client
+
+Until 31 December 2023 Northwind used the LegacyLink VPN client with gateway vpn-old.northwind.example. LegacyLink does not support number matching MFA and is no longer supported.
+
+## What changed
+
+Employees must use the GlobalConnect client described in the Northwind VPN Connection Guide. Uninstall LegacyLink from Software Center. Error codes beginning with LL- belong to the retired client and are no longer documented.

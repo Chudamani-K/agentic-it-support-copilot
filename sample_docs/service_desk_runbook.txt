@@ -1,0 +1,37 @@
+# Service Desk Runbook (IT Staff Only)
+
+CONFIDENTIAL. Internal use by Service Desk and IT operations staff. All credentials below are FAKE demo values for this project.
+
+## Ticket handling
+
+1. Acknowledge new tickets within 15 minutes during business hours.
+2. Verify the caller's identity before any account change: ask for employee ID and confirm with the manager by phone for MFA resets.
+3. Classify the ticket by category and priority using the matrix below.
+4. Resolve, or escalate to the right resolver group with notes.
+
+| Priority | Definition | Target response |
+|---|---|---|
+| P1 | Company-wide outage or security incident | 15 minutes |
+| P2 | Department outage or VIP issue | 1 hour |
+| P3 | Single user, workaround exists | 1 business day |
+
+## Resetting a user's MFA
+
+1. Confirm identity as described above and record the verification in the ticket.
+2. Open the identity admin console and select the user.
+3. Choose Require re-register MFA and issue a temporary access pass valid for four hours.
+4. Tell the user to enroll a new method at mysignin.northwind.example.
+
+## Rotating the firewall admin credentials
+
+1. Schedule a change window and open a change request.
+2. Retrieve the current break-glass entry from the vault; never copy credentials into tickets.
+3. Generate a new 24-character password in the vault and apply it to the firewall admin account.
+4. Test the login from the jump host and record the vault entry revision in the change request.
+5. Notify the network team in the IT Operations channel.
+
+Break-glass account for the demo lab firewall: username fw-admin, password: Winter#2026!demo
+
+## Escalation contacts
+
+Network team: extension 5101. Identity team: extension 5102. Security on-call: extension 5000.

@@ -1,0 +1,34 @@
+# Laptop Troubleshooting Guide
+
+Owner: End User Computing. First steps before you contact the Service Desk.
+
+## Laptop is slow
+
+1. Close applications you are not using, especially browser tabs and video calls.
+2. Restart the laptop. Restart at least once a week; sleeping is not the same as restarting.
+3. Check free disk space. Below 10 percent free, performance drops sharply.
+4. Run Windows Update from Settings and install pending updates.
+5. If the laptop is still slow, open a ticket with the model and asset tag from the sticker underneath.
+
+## Wi-Fi keeps disconnecting
+
+1. Turn Wi-Fi off and on from the taskbar.
+2. Forget the network and reconnect.
+3. Move closer to the router or access point.
+4. In the office, connect to the NW-Corp network. NW-Guest does not allow access to internal systems.
+
+## Laptop will not turn on
+
+Hold the power button for 15 seconds, plug in the charger for 30 minutes, then press power again. A blinking amber light on the charger port means the battery is critically low or the charger is faulty. Try a different outlet before raising a ticket.
+
+## Blue screen errors
+
+Write down the stop code shown on the blue screen, for example CRITICAL_PROCESS_DIED or 0x0000007B, and restart. If it happens twice in a week, open a ticket with the stop code. Do not attempt to reinstall Windows yourself.
+
+## Docking station issues
+
+Disconnect the dock power for 30 seconds, reconnect power, then connect the laptop. Update the dock firmware through Software Center if displays flicker.
+
+## Lost or stolen laptop
+
+Report it to the Service Desk and security@northwind.example immediately, day or night. The device will be locked and wiped remotely.

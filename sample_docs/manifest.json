@@ -1,0 +1,11 @@
+[
+  {"file": "vpn_connection_guide.txt",   "category": "Network",  "department": "all",   "access_level": "internal"},
+  {"file": "password_policy.txt",        "category": "Security", "department": "all",   "access_level": "internal"},
+  {"file": "mfa_guidelines.txt",         "category": "Security", "department": "all",   "access_level": "internal"},
+  {"file": "software_installation.txt",  "category": "Software", "department": "all",   "access_level": "internal"},
+  {"file": "laptop_troubleshooting.txt", "category": "Hardware", "department": "all",   "access_level": "internal"},
+  {"file": "teams_usage_guidelines.txt", "category": "Collaboration", "department": "all", "access_level": "internal"},
+  {"file": "security_policy.txt",        "category": "Security", "department": "all",   "access_level": "internal"},
+  {"file": "service_desk_runbook.txt",   "category": "Runbook",  "department": "it",    "access_level": "confidential"},
+  {"file": "vpn_legacy_notice.txt",      "category": "Network",  "department": "all",   "access_level": "public"}
+]

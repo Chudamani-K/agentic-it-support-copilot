@@ -1,0 +1,27 @@
+# Multi-Factor Authentication (MFA) Guidelines
+
+Version 2.1. Owner: Information Security.
+
+## Why MFA is required
+
+All employees must use MFA for email, the VPN, and cloud applications. MFA protects accounts even when a password is stolen.
+
+## Enrolling
+
+1. Install the Authenticator app on your phone from your official app store.
+2. On your computer, open mysignin.northwind.example and select Add sign-in method.
+3. Choose Authenticator app and scan the QR code with the phone.
+4. Enter the six-digit code shown in the app to finish.
+5. Register a second method, such as a phone number, as a backup.
+
+## Getting a new phone
+
+Before you give up your old phone, open the Authenticator app and enable cloud backup. On the new phone, sign in to the Authenticator app with the same account and restore. If you no longer have the old phone, ask the Service Desk to reset your MFA registration. They will verify your identity with your manager first.
+
+## Number matching
+
+Sign-in prompts show a two-digit number. Enter that number in the app. If you did not start a sign-in, deny the prompt and report it to security@northwind.example immediately. Repeated unexpected prompts can mean someone knows your password.
+
+## MFA recovery options
+
+Employees may use a backup phone number or request a temporary access pass from the Service Desk. Temporary access passes are valid for four hours and can be used once.
