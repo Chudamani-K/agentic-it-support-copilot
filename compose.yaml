@@ -1,0 +1,54 @@
+# Agentic IT Support Copilot: the API and the Streamlit UI as two containers of one image.
+#
+# NOT RUN YET: written on a machine without Docker; checked only by static tests (tests/security/test_container_files.py).
+#
+#   docker compose build
+#   docker compose up -d
+#   docker compose run --rm api python scripts/ingest_samples.py   # optional: load the demo documents (stop the API first, or use the UI upload)
+#   -> UI http://127.0.0.1:8501   API docs http://127.0.0.1:8000/docs
+#
+# Security posture (demo grade): the demo bearer-token sign-in is not meant for a network, so BOTH ports are
+# published on the host's loopback only (127.0.0.1). Inside the containers the servers listen on 0.0.0.0, which is why --allow-network
+# is passed. Do not change the published addresses to 0.0.0.0 without putting TLS and real authentication in front.
+name: it-support-copilot
+
+services:
+  api:
+    build: .
+    image: it-support-copilot:0.9.0
+    command: ["python", "scripts/run_api.py", "--host", "0.0.0.0", "--allow-network"]
+    env_file:
+      - path: .env          # GEMINI_API_KEY, TAVILY_API_KEY and optional settings; the file may be absent (then no model key is set)
+        required: false
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - copilot-data:/app/data   # databases, FAISS index, uploads' sanitized snapshots, data/demo_users.json (treat as sensitive)
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).status == 200 else 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 60s
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  ui:
+    build: .
+    image: it-support-copilot:0.9.0
+    command: ["python", "scripts/run_ui.py", "--host", "0.0.0.0", "--allow-network", "--no-browser", "--api-url", "http://api:8000"]
+    # no env_file: the UI reads no .env and holds no keys
+    environment:
+      COPILOT_API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+volumes:
+  copilot-data: {}
