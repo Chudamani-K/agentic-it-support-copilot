@@ -84,10 +84,27 @@ More detail is in [docs/DIAGRAMS.md](docs/DIAGRAMS.md) (Mermaid diagrams) and [d
 Requirements: Python 3.12 and about 1.5 GB of disk space for the virtual environment (PyTorch is most of it). The project was
 developed and tested on Windows 11 with Python 3.12 only; the commands below are for PowerShell.
 
+Create a virtual environment:
+
 ```powershell
 py -3.12 -m venv .venv
+```
+
+Upgrade pip:
+
+```powershell
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
+```
+
+Install the project with its development dependencies:
+
+```powershell
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+```
+
+Create your `.env` file from the example:
+
+```powershell
 Copy-Item .env.example .env
 ```
 
@@ -130,31 +147,57 @@ The default `gemini-3.8-flash` was often unavailable (503) during development an
 
 ## Running the application
 
-Start the API, then the UI in a second terminal:
+Run the API and the UI in two separate PowerShell terminals, both opened in the project folder. Start the API first.
+
+**Terminal 1: start the API** (`http://127.0.0.1:8000`, interactive docs at `/docs`)
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\run_api.py        # http://127.0.0.1:8000, interactive docs at /docs
-.\.venv\Scripts\python.exe scripts\run_ui.py         # http://127.0.0.1:8501
+.\.venv\Scripts\python.exe scripts\run_api.py
 ```
 
-The first API start creates `data\demo_users.json` with a random bearer token for each demo user (`demo-employee`,
-`demo-it` as IT staff, `demo-admin`). Tokens are never printed. Copy one to the clipboard and paste it into the UI's sign-in
-field (or use Authorize in `/docs`):
+**Terminal 2: start the UI** (`http://127.0.0.1:8501`)
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\api_token.py --list                    # users and roles, no tokens
-.\.venv\Scripts\python.exe scripts\api_token.py --role employee --copy    # roles: employee, it_staff, admin
+.\.venv\Scripts\python.exe scripts\run_ui.py
 ```
 
-Command-line chat without the API (the same agent; needs `GEMINI_API_KEY`):
+**Demo sign-in tokens.** The first API start creates `data\demo_users.json` with a random bearer token for each demo user
+(`demo-employee`, `demo-it` as IT staff, `demo-admin`). Tokens are never printed.
+
+List the demo users and their roles (no tokens are shown):
+
+```powershell
+.\.venv\Scripts\python.exe scripts\api_token.py --list
+```
+
+Copy a token to the clipboard (roles: `employee`, `it_staff`, `admin`), then paste it into the UI's sign-in field or use
+Authorize in `/docs`:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\api_token.py --role employee --copy
+```
+
+**Command-line chat** without the API (the same agent; needs `GEMINI_API_KEY`).
+
+Ask a question:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\ask.py "How do I connect to the VPN?"
-.\.venv\Scripts\python.exe scripts\ask.py --user priya --thread t1 "My name is Priya and I use macOS 14. How do I connect to the VPN?"
-.\.venv\Scripts\python.exe scripts\ask.py --user priya --memories        # list saved facts, no Gemini call
 ```
 
-Tests. The offline suite makes no Gemini or Tavily calls; the tests that use the real local models are skipped until those
+Ask as a named user within a conversation thread:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\ask.py --user priya --thread t1 "My name is Priya and I use macOS 14. How do I connect to the VPN?"
+```
+
+List a user's saved facts (no Gemini call):
+
+```powershell
+.\.venv\Scripts\python.exe scripts\ask.py --user priya --memories
+```
+
+**Tests.** The offline suite makes no Gemini or Tavily calls; the tests that use the real local models are skipped until those
 models are downloaded. `tests\live` calls the real Gemini and Tavily APIs when a key is configured and spends quota, so it is
 excluded here:
 
@@ -162,5 +205,23 @@ excluded here:
 .\.venv\Scripts\python.exe -m pytest tests --ignore=tests\live
 ```
 
-Evaluation scripts: `scripts\run_retrieval_eval.py` runs offline with the local models; `scripts\run_answer_eval.py` spends
+**Evaluation scripts.** `scripts\run_retrieval_eval.py` runs offline with the local models; `scripts\run_answer_eval.py` spends
 Gemini quota unless run with `--validate-only` or `--plan`.
+
+Run the retrieval evaluation:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\run_retrieval_eval.py
+```
+
+Check the answer-evaluation dataset (no Gemini calls):
+
+```powershell
+.\.venv\Scripts\python.exe scripts\run_answer_eval.py --validate-only
+```
+
+Show the answer-evaluation run order without running it:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\run_answer_eval.py --plan
+```
