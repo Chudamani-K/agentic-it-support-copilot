@@ -18,7 +18,7 @@ project and is not meant to be exposed on a network.
 * **Optional web search.** Questions about current outside events (for example a vendor outage) can use Tavily web search when `TAVILY_API_KEY` is set. The query is sanitised first.
 * **Bounded self-correction.** At most 2 query rewrites and 1 answer correction per question (configurable).
 * **Document management.** Upload PDF, DOCX and TXT files (admin only), with an audit record for each request and per-user rate limits.
-* **Evaluation scripts.** Retrieval metrics (recall, MRR, access-control leaks) and answer-level checks over labelled datasets.
+* **Evaluation scripts.** Retrieval metrics (recall, MRR, access-control leaks) and answer-level checks over labelled datasets. Measured results and their limits are in [EVALUATION_REPORT.md](EVALUATION_REPORT.md).
 
 ## Technology stack
 
