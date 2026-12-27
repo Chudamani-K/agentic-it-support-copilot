@@ -1,4 +1,4 @@
-"""Decompression-bomb and slow-document defence for DOCX uploads (found by the Phase 9 security probe).
+"""Decompression-bomb and slow-document defence for DOCX uploads (found by a security probe).
 
 The upload limit (20 MB) bounds the COMPRESSED size only. Before the fix, a 42 KB .docx holding 61,680 empty paragraphs kept the
 server's single lock busy for 97 s (python-docx looked the default style up by scanning every style definition for every

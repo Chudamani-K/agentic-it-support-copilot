@@ -1,7 +1,7 @@
 """The only module that talks to Gemini.
 
 `GeminiClient.generate_structured()` sends one prompt and returns a validated Pydantic object plus token usage.
-Failure handling (docs/PHASE1_ARCHITECTURE.md §4.1):
+Failure handling:
   * rate limit (429), server errors (5xx) and timeouts are retried with exponential backoff and jitter;
   * an exhausted *quota* (daily limits, billing) is NOT retried: LLMQuotaError;
   * invalid / schema-violating output gets exactly one re-ask, then LLMSchemaError;
@@ -107,7 +107,7 @@ class GeminiClient:
     def model_for(self, task: str) -> str:
         s = self.settings
         # classify and memory_extract are small structured tasks: they use the lighter classifier model when one is set;
-        # so does the optional evaluation judge (Phase 8, `scripts/run_answer_eval.py --judge`)
+        # so does the optional evaluation judge (`scripts/run_answer_eval.py --judge`)
         return (s.gemini_model_classifier or s.gemini_model) if task in ("classify", "memory_extract", "judge") else s.gemini_model
 
     def generate_structured(self, *, task: str, system: str, user: str, schema: type[T],

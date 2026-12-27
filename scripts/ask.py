@@ -3,15 +3,15 @@ r"""Ask the agent one question with the REAL models and APIs (Gemini, and Tavily
     .\.venv\Scripts\python.exe scripts\ask.py "How do I connect to the VPN?"
     .\.venv\Scripts\python.exe scripts\ask.py --role it_staff --department it "How do I rotate the firewall admin credentials?"
 
-Conversation and memory (Phase 5), memory is ON by default:
+Conversation and memory (memory is ON by default):
     .\.venv\Scripts\python.exe scripts\ask.py --user priya --thread t1 "My name is Priya and I use macOS 14. How do I connect to the VPN?"
     .\.venv\Scripts\python.exe scripts\ask.py --user priya --thread t2 "What is my name?"        # a new process, a new thread
     .\.venv\Scripts\python.exe scripts\ask.py --user priya --memories                             # list what is saved (no Gemini call)
     .\.venv\Scripts\python.exe scripts\ask.py --user priya "forget that I use macOS 14"           # no Gemini call
-    .\.venv\Scripts\python.exe scripts\ask.py --no-memory "How do I connect to the VPN?"          # exactly the Phase 4 behaviour
+    .\.venv\Scripts\python.exe scripts\ask.py --no-memory "How do I connect to the VPN?"          # no conversation history, no long-term memory
 
 --user is the identity the memory belongs to (this script has no login: it is a demo stand-in for the authenticated user
-the API will supply in Phase 6). Memory is stored in data\app.db, thread history in data\checkpoints.db.
+the API supplies). Memory is stored in data\app.db, thread history in data\checkpoints.db.
 Uses the documents indexed in data\ (run scripts\ingest_samples.py first). Needs GEMINI_API_KEY in your local .env.
 Prints the answer, the citations and the decision trace; nothing is invented when a key or service is missing.
 """

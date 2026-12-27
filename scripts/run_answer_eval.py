@@ -1,4 +1,4 @@
-r"""Answer-level evaluation with the REAL models (Gemini). Phase 8.
+r"""Answer-level evaluation with the REAL models (Gemini).
 
     .\.venv\Scripts\python.exe scripts\run_answer_eval.py --validate-only            # dataset checks only: no models, no network
     .\.venv\Scripts\python.exe scripts\run_answer_eval.py --plan                     # print the run order, run nothing

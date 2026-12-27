@@ -1,8 +1,8 @@
 """CopilotAgent: the entry point. Builds dependencies once and runs one question through the graph.
 
-Memory (Phase 5) is opt-in: pass a `MemoryService` and the agent keeps per-thread history (LangGraph SqliteSaver),
+Memory is opt-in: pass a `MemoryService` and the agent keeps per-thread history (LangGraph SqliteSaver),
 retrieves and writes per-user long-term facts, and understands "what do you remember" / "forget ..." commands.
-Without one, `ask()` behaves exactly as in Phase 4.
+Without one, `ask()` keeps no history and uses no memory.
 """
 from __future__ import annotations
 

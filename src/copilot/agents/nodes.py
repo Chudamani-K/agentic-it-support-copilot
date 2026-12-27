@@ -1,7 +1,7 @@
 """Graph nodes. One method per node; each returns a partial state update and appends exactly one trace event.
 
-Memory nodes (`memory_command`, `memory_retrieve`, `memory_write`) exist only when the agent was given a MemoryService
-(Phase 5); without one the graph and its traces are exactly the Phase 4 ones.
+Memory nodes (`memory_command`, `memory_retrieve`, `memory_write`) exist only when the agent was given a MemoryService;
+without one the graph and its traces have no memory nodes.
 """
 from __future__ import annotations
 

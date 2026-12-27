@@ -4,7 +4,7 @@ Run inside the project's virtual environment:
     python scripts/check_faiss.py
 It builds IndexIDMap2(IndexFlatIP(384)), adds vectors with custom int64 IDs,
 searches, removes IDs, and round-trips serialize_index/deserialize_index and a
-file write/read via Python I/O (the same approach the design uses on Windows).
+file write/read via Python I/O (the same approach `faiss_store.py` uses to save the index).
 """
 import sys
 import tempfile

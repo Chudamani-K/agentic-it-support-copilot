@@ -139,7 +139,7 @@ def load_demo_users(settings: Settings) -> tuple[DemoUsers, str]:
 
 
 def read_token(settings: Settings, role: str) -> str:
-    """For local tooling (scripts/api_token.py, scripts/verify_phase6.py): the plaintext token of the first demo user with
+    """For local tooling (scripts/api_token.py): the plaintext token of the first demo user with
     this role, from the users file. Raises if the file stores only digests. The caller must not print the result."""
     entries = _parse(settings.demo_users_path.read_text(encoding="utf-8-sig"))
     for e in entries:

@@ -1,4 +1,4 @@
-"""Conversational and persistent memory (Phase 5).
+"""Conversational and persistent memory.
 
 rules.py         deterministic rules for what may be remembered (no LLM)
 store.py         MemoryStore: per-user long-term facts in app.db (user_memories), every query scoped by user_id

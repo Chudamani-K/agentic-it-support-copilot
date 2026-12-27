@@ -172,7 +172,7 @@ def test_unknown_codes_fall_back_to_the_status_class_and_field_names_are_listed(
 # ------------------------------------------------------------------------------------------------------ configuration
 def test_default_and_environment_configuration():
     assert load_config({}).api_base_url == DEFAULT_API_URL == "http://127.0.0.1:8000"
-    # Phase 8: the default is above the slowest answer seen live (302 s) and the 900 s cap is unchanged
+    # the default is above the slowest answer seen live (302 s) and the 900 s cap is unchanged
     assert load_config({}).chat_timeout_s == UiConfig().chat_timeout_s == 330.0
     assert load_config({"COPILOT_UI_CHAT_TIMEOUT_S": "900"}).chat_timeout_s == 900
     with pytest.raises(UiConfigError):

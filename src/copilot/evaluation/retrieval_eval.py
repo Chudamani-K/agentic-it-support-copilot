@@ -130,7 +130,7 @@ def run_retrieval_eval(retriever: HybridRetriever, dataset: list[dict], modes=MO
             "top1_score": {
                 "answerable": _summ(top1["answerable"]), "unanswerable_or_restricted": _summ(top1["unanswerable"]),
                 "note": ("rerank logit for hybrid_rerank, cosine for dense/hybrid, None for bm25-only; "
-                         "this is the signal Phase 4 evidence grading can use to refuse"),
+                         "this is the signal evidence grading can use to refuse"),
             },
             "per_question": rows_out,
         }

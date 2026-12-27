@@ -4,7 +4,7 @@
     app = create_app(settings, services=..., users=...)  # tests: fakes injected, nothing loaded
 
 Routes are thin: authentication is a dependency (deps.py), all decisions live in the agent graph and the ingestion pipeline.
-CORS is OFF unless `API_CORS_ORIGINS` is set (Phase 7 will set the UI origin). Run with `scripts/run_api.py`.
+CORS is OFF unless `API_CORS_ORIGINS` is set. Run with `scripts/run_api.py`.
 """
 import logging
 from contextlib import asynccontextmanager
@@ -48,7 +48,7 @@ def create_app(settings: Settings | None = None, *, services: Services | None = 
 
     app = FastAPI(
         title="Agentic IT Support Copilot API", version=__version__, lifespan=lifespan,
-        description=("Phase 6 backend. DEMO authentication: bearer tokens mapped to demo users; not enterprise-grade."),
+        description=("DEMO authentication: bearer tokens mapped to demo users; not enterprise-grade."),
         docs_url="/docs" if settings.api_docs_enabled else None,
         redoc_url=None, openapi_url="/openapi.json" if settings.api_docs_enabled else None)
     app.state.settings = settings

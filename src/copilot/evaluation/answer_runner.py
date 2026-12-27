@@ -328,7 +328,7 @@ def format_markdown(report: dict) -> str:
               "and an answer that contains a key fact for the wrong reason counts as a hit. No model judges the answers "
               "unless the LLM judge line is present, and that judge is biased.",
               "- The run exercises the agent layer directly (retrieval, access control, grading, generation, validation); the "
-              "HTTP layer and sign-in are covered by the Phase 6 and 7 tests.", ""]
+              "HTTP layer and sign-in are covered by the API and UI tests.", ""]
     return "\n".join(lines)
 
 

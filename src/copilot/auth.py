@@ -5,7 +5,7 @@ What is production-shaped is *where* authorization happens: the backend turns (r
 into an AuthScope, and SQLite decides which documents that scope may see, before any retrieved
 text can reach the graph or an LLM. FAISS and BM25 never decide access.
 
-Rules (docs/PHASE1_ARCHITECTURE.md §7):
+Rules:
   employee : public (any department); internal (own department or "all")
   it_staff : the same, plus confidential documents of own department or "all"
   admin    : everything

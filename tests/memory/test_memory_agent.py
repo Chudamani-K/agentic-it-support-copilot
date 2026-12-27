@@ -1,4 +1,4 @@
-"""Phase 5 at graph level: the agent with persistent memory. CONTROL-FLOW and safety tests with a scripted LLM
+"""Graph-level tests of the agent with persistent memory. CONTROL-FLOW and safety tests with a scripted LLM
 (what is stored, who can see it, what reaches a prompt); they say nothing about how well the real model extracts or answers."""
 import json
 
@@ -30,8 +30,8 @@ def prompts_text(llm) -> str:
     return "\n".join(c["system"] + "\n" + c["user"] for c in llm.calls)
 
 
-# ------------------------------------------------------------------ memory off = Phase 4, exactly
-def test_without_a_memory_service_the_graph_and_audit_are_the_phase4_ones(tmp_path):
+# ------------------------------------------------------------------ memory off: no memory nodes, no memory audit fields, no memory text in the prompts
+def test_without_a_memory_service_the_graph_and_audit_have_no_memory_steps(tmp_path):
     llm = ScriptedLLM(classify=[classify()], grade_private=[grade()], generate_answer=[answer()], validate=[valid()])
     w = AgentWorld(tmp_path, llm, FakeSearch())
     r = w.ask(SELF_MSG, thread_id="ignored-without-memory")

@@ -17,7 +17,7 @@ class AgentState(TypedDict, total=False):
     thread_id: str | None
     original_query: str
     started_at: float
-    # memory (Phase 5; absent when the agent has no MemoryService)
+    # memory (absent when the agent has no MemoryService)
     history: list[dict]                        # recent thread messages [{role, content}] for the prompts
     resolved_query: str                        # follow-up rewritten to stand alone by the classifier (else absent)
     command_handled: bool                      # a memory command (list/forget) answered this turn

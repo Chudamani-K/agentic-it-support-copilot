@@ -1,4 +1,4 @@
-r"""Start the Streamlit UI (Phase 7) on http://127.0.0.1:8501. The API must be running too (scripts\run_api.py).
+r"""Start the Streamlit UI on http://127.0.0.1:8501. The API must be running too (scripts\run_api.py).
 
     .\.venv\Scripts\python.exe scripts\run_ui.py
     .\.venv\Scripts\python.exe scripts\run_ui.py --api-url http://127.0.0.1:8000 --port 8501

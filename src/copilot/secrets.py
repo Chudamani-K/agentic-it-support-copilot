@@ -1,6 +1,6 @@
 """Deterministic secret redaction and prompt-injection flagging.
 
-Used at ingestion time (Phase 2) and later by the answer validator, the audit log, and the
+Used at ingestion time and by the answer validator, the audit log, and the
 memory writer. Pattern-based: it reduces risk but cannot catch every secret format
 (for example a plain-English passphrase).
 """

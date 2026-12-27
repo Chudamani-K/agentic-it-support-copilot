@@ -3,7 +3,7 @@
 The bearer token lives in exactly one place, `st.session_state["_api_token"]`: server-side memory of this browser session.
 It is never written to disk, a URL, a cookie, a log line or a widget's default value, and no page ever displays it. Signing
 out (or a 401 from the API) clears the whole session state. A browser refresh starts a new Streamlit session, which also
-drops it: the person signs in again. Streamlit session state is NOT a security boundary (docs/PHASE1_ARCHITECTURE.md §15):
+drops it: the person signs in again. Streamlit session state is NOT a security boundary:
 the API checks every call; the UI only decides what to show.
 """
 import uuid

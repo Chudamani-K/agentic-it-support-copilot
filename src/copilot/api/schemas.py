@@ -42,7 +42,7 @@ class MeResponse(BaseModel):
 
 # ---------------------------------------------------------------------------------------------------- chat
 class ChatRequest(BaseModel):
-    # `message` is accepted as an alias: the Phase 1 design wrote `POST /chat {thread_id, message}`
+    # `message` is accepted as an alias of `question`: the original request shape was `POST /chat {thread_id, message}`
     question: str = Field(min_length=1, max_length=2000, validation_alias=AliasChoices("question", "message"))
     thread_id: str | None = Field(default=None, max_length=64, description="Continue a conversation; scoped to the caller")
 

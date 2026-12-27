@@ -1,6 +1,6 @@
 """The objects the endpoints share, built once per process.
 
-Concurrency model (docs/PHASE1_ARCHITECTURE.md §17.7, one process): ONE sqlite connection, ONE FAISS index in memory and
+Concurrency model (one process): ONE sqlite connection, ONE FAISS index in memory and
 ONE agent, all guarded by ONE lock. Every endpoint that touches the database, the index or the agent runs inside
 `services.guard()`. Consequences, deliberately accepted for the demo: chats run one at a time, an upload waits for a chat and
 the other way round; a request that cannot get the lock within `api_lock_timeout_s` answers 503 `server_busy`. /health uses

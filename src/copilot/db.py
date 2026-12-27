@@ -163,7 +163,7 @@ MIGRATIONS: list[tuple[int, str, str]] = [
         5,
         "feedback",
         """
-        -- Thumbs up/down (+1 / -1) and an optional redacted comment on one of the user's own answers (Phase 6).
+        -- Thumbs up/down (+1 / -1) and an optional redacted comment on one of the user's own answers.
         -- One row per (user, request): sending feedback again for the same answer updates it.
         CREATE TABLE feedback (
           id INTEGER PRIMARY KEY AUTOINCREMENT,

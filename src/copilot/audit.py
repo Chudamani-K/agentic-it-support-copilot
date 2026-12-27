@@ -1,7 +1,7 @@
 """Audit log: one row per chat request, written by the graph's last node (and on errors).
 
 Rows hold ids, decisions, counts and a redacted, truncated copy of the question. They never hold document
-text, memory values or secrets (docs/PHASE1_ARCHITECTURE.md §9).
+text, memory values or secrets.
 """
 from __future__ import annotations
 

@@ -179,7 +179,7 @@ def _extract_txt(data: bytes) -> Extraction:
 
 # ----------------------------------------------------------------------------- DOCX
 # A DOCX is a ZIP file. The upload limit (MAX_UPLOAD_MB) bounds the COMPRESSED size only: a few kilobytes of repeated XML can
-# declare gigabytes, and extraction would then hold the server's single lock for minutes (Phase 9 security probe: a 42 KB file
+# declare gigabytes, and extraction would then hold the server's single lock for minutes (measured by a security probe: a 42 KB file
 # of 61,680 empty paragraphs took 97 s). The sizes below are read from the ZIP directory BEFORE anything is decompressed.
 # `zipfile` never reads more bytes of a member than it declares, so the declared sizes are a real upper bound.
 MAX_DOCX_UNCOMPRESSED_BYTES = 64 * 1024 * 1024

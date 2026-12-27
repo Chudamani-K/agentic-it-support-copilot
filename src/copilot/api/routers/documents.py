@@ -98,7 +98,7 @@ async def upload_document(request: Request, user: AdminUser, services: ServicesD
 @router.get("/documents", response_model=DocumentList, summary="Documents the caller may see")
 def list_documents(user: CurrentUser, services: ServicesDep,
                    include_all: bool = Query(False, description="Administrators: also failed and in-progress documents")) -> DocumentList:
-    """Visibility is decided by SQLite with the caller's scope (docs/PHASE1_ARCHITECTURE.md §7): employees see public
+    """Visibility is decided by SQLite with the caller's scope: employees see public
     documents plus internal ones of their own department or 'all'; it_staff also confidential ones of their department;
     admins see everything. Only indexed (searchable) documents are listed, except for `include_all` by an admin."""
     if include_all and user.role != "admin":

@@ -2,7 +2,7 @@
 
 Skipped automatically when the model cannot be loaded (no sentence-transformers, or no network on
 first use). Set REQUIRE_REAL_MODEL=1 to turn a skip into a failure (used when verifying a machine).
-These are sanity checks of the ingestion stack, not retrieval-quality evaluation (that is Phase 3/8).
+These are sanity checks of the ingestion stack, not retrieval-quality evaluation (the retrieval and answer evaluations do that).
 """
 import json
 import os

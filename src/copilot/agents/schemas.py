@@ -12,7 +12,7 @@ class ClassifyOut(BaseModel):
     route: Route
     memory_query: bool = False
     reason: str = ""
-    standalone_query: str = ""          # follow-up questions only (Phase 5): the question rewritten to stand alone
+    standalone_query: str = ""          # follow-up questions only: the question rewritten to stand alone
 
 
 class SupportedPoint(BaseModel):
@@ -51,7 +51,7 @@ class AnswerOut(BaseModel):
     citations: list[str] = Field(default_factory=list)
     used_internal: bool = False
     used_external: bool = False
-    # Memory-only questions (Phase 5): true when the saved facts do not contain what was asked. The agent then replies with a
+    # Memory-only questions: true when the saved facts do not contain what was asked. The agent then replies with a
     # FIXED message and ignores `answer`; it is honoured only if the answer cites nothing. Ignored on every other path.
     nothing_saved: bool = False
 
@@ -62,7 +62,7 @@ class ValidateOut(BaseModel):
     unsupported_claims: list[str] = Field(default_factory=list)
 
 
-# ---- long-term memory extraction (Phase 5). The model only PROPOSES; copilot.memory.rules decides what is stored. ----
+# ---- long-term memory extraction. The model only PROPOSES; copilot.memory.rules decides what is stored. ----
 MemoryCategory = Literal["name", "device_os", "device", "tools", "preference", "past_issue", "language"]
 
 

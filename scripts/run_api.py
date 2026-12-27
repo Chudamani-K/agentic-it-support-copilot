@@ -1,4 +1,4 @@
-r"""Start the API (Phase 6) with the REAL models.
+r"""Start the API with the REAL models.
 
     .\.venv\Scripts\python.exe scripts\run_api.py                 # http://127.0.0.1:8000  (docs at /docs)
     .\.venv\Scripts\python.exe scripts\run_api.py --port 8010
@@ -51,7 +51,7 @@ def main() -> int:
     app = create_app(settings)
     # access_log=False: uvicorn's own access log would print the request line; the API writes its own redacted JSON log.
     # proxy_headers=False: uvicorn would otherwise trust X-Forwarded-For from a loopback peer, and a client could pick its own
-    # "address" and dodge the per-address sign-in limiter (Phase 9 security test). server_header=False: do not announce the software.
+    # "address" and dodge the per-address sign-in limiter. server_header=False: do not announce the software.
     uvicorn.run(app, host=args.host, port=args.port, access_log=False, log_level="warning", workers=1,
                 proxy_headers=False, server_header=False)
     return 0

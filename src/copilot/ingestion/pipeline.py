@@ -1,6 +1,6 @@
 """Ingestion service: validate -> extract -> clean/redact -> chunk -> embed -> SQLite + FAISS.
 
-Write order (docs/PHASE1_ARCHITECTURE.md §17.4): SQLite rows first, FAISS saved second, and the
+Write order: SQLite rows first, FAISS saved second, and the
 document becomes searchable (`indexed`) only in the last SQLite transaction. A crash at any point
 leaves a state that `startup_recovery()` repairs.
 """

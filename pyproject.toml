@@ -17,14 +17,14 @@ dependencies = [
     "rank-bm25>=0.2.2",
     "sentence-transformers>=3.0",   # MiniLM embeddings (loads torch)
     "langgraph>=1.0",               # the agent StateGraph
-    "langgraph-checkpoint-sqlite>=3.1",   # SqliteSaver: per-thread conversation checkpoints (Phase 5)
+    "langgraph-checkpoint-sqlite>=3.1",   # SqliteSaver: per-thread conversation checkpoints
     "google-genai>=3.0",            # Gemini SDK (the only LLM provider)
     "tavily-python>=0.7",           # external web search
-    "fastapi>=0.115",               # HTTP API (Phase 6); installed 0.166.0 with starlette 1.10.0
+    "fastapi>=0.115",               # HTTP API; installed 0.166.0 with starlette 1.10.0
     "uvicorn>=0.30",                # ASGI server for scripts/run_api.py (installed 0.56.0)
     "python-multipart>=0.0.20",     # low-level multipart parser used by the in-memory upload reader (installed 0.0.34)
-    "httpx>=0.27",                  # TestClient, scripts/verify_phase6.py and the UI's api_client.py (installed 0.29.0; google-genai needs it too)
-    "streamlit>=1.50",              # the UI (Phase 7); installed 1.68.0. It talks to the API over HTTP only (src/copilot/ui)
+    "httpx>=0.27",                  # TestClient and the UI's api_client.py (installed 0.29.0; google-genai needs it too)
+    "streamlit>=1.50",              # the UI; installed 1.68.0. It talks to the API over HTTP only (src/copilot/ui)
 ]
 
 [project.optional-dependencies]

@@ -1,5 +1,5 @@
 """CONTROL-FLOW tests: the LLM is a scripted stand-in, so these prove routing, gating, bounded loops, audit and
-trace behavior (docs/PHASE1_ARCHITECTURE.md §3.4, scenarios A-H). They say nothing about answer quality."""
+trace behavior (scenarios A-H below). They say nothing about answer quality."""
 import json
 
 import pytest

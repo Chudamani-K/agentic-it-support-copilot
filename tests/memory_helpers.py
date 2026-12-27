@@ -1,4 +1,4 @@
-"""Test doubles for Phase 5. Like agent_helpers, these exercise CONTROL FLOW and safety rules (isolation, deletion, what is
+"""Test doubles for the memory tests. Like agent_helpers, these exercise CONTROL FLOW and safety rules (isolation, deletion, what is
 stored, what reaches a prompt); the 'LLM' says whatever the test scripts. What the real model extracts or answers is only
 judged by the live check."""
 from __future__ import annotations

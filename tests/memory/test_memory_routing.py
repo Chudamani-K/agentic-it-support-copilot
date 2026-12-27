@@ -1,4 +1,4 @@
-"""The memory edges of the graph are pure functions of the state, like the Phase 4 ones."""
+"""The memory edges of the graph are pure functions of the state, like the other routing functions."""
 import pytest
 
 from copilot.agents import routing

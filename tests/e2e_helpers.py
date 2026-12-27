@@ -1,4 +1,4 @@
-"""Phase 9 end-to-end helpers: a real uvicorn server in a child process, and the 'LLM' it runs on.
+"""End-to-end helpers: a real uvicorn server in a child process, and the 'LLM' it runs on.
 
 WHAT THESE TESTS ARE (and are not). `RealServer` starts `tests/e2e_server.py` in a separate process: the real FastAPI app,
 real middleware, real SQLite / FAISS / checkpoint files, a real TCP socket, real multipart and chunked bodies, real process
@@ -6,7 +6,7 @@ restarts. The two things that are replaced are the ones that need the network or
 (the usual deterministic fakes) and the model. `EvidenceLLM` is NOT a model of Gemini. It is a small rule-based stand-in that
 reads the evidence out of the prompt it is given and answers only from that evidence, so the journeys can check that what
 the system retrieved, filtered and cited is what reaches the user. It says nothing about answer quality; only the live
-evaluation (Phase 8) can.
+evaluation (scripts/run_answer_eval.py) can.
 """
 from __future__ import annotations
 

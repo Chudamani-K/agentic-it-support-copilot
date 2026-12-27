@@ -17,8 +17,7 @@ log = logging.getLogger("copilot.api.admin")
 @router.post("/admin/reconcile", response_model=ReconcileResponse, summary="Repair FAISS against SQLite (administrators only)")
 def reconcile(request: Request, user: AdminUser, services: ServicesDep) -> ReconcileResponse:
     """Runs the same reconcile the start-up recovery uses: vectors missing from the index are re-added from SQLite,
-    extra ones removed, the file rebuilt if it was corrupt. (docs/PHASE1_ARCHITECTURE.md §17.6; the design names this
-    `/admin/index/reconcile`, the Phase 6 brief `/admin/reconcile`.)"""
+    extra ones removed, the file rebuilt if it was corrupt."""
     with services.guard():
         report = services.ingestion.reconcile()
     log.info("reconcile", extra={"event": "reconcile", "request_id": request.state.request_id, "user": user.user_id,
@@ -34,7 +33,7 @@ async def run_evaluation(request: Request, user: AdminUser, services: ServicesDe
     """Ingests the sample corpus into an isolated temporary folder (never the live index), compares dense / BM25 / hybrid /
     hybrid+rerank on the labeled questions with the server's own embedder and reranker, and writes JSON/CSV/Markdown
     reports under `data/eval_reports/`. Takes tens of seconds with the real models. Answer-level evaluation (which
-    would call Gemini) is Phase 8 and is deliberately not available here."""
+    would call Gemini) is run with `scripts/run_answer_eval.py` and is deliberately not available here."""
     if services.eval_runner is None:
         raise ApiError(501, "not_available", "Evaluation is not available on this server.")
     modes = list(body.modes) if body and body.modes else list(MODES)

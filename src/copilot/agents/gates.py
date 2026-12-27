@@ -5,7 +5,7 @@
 3. output scan          a drafted answer containing something that looks like a secret is never returned
 4. citation check       every [C1]/[W2] id in an answer must exist in the evidence that was given
 
-Honest limits: the credential gate is a rule set (docs/PHASE1_ARCHITECTURE.md §9.4). It is built for high
+Honest limits: the credential gate is a rule set. It is built for high
 precision; a paraphrase it misses is still caught by ingestion redaction and the output scan.
 """
 from __future__ import annotations

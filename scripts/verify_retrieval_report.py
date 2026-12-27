@@ -1,6 +1,6 @@
 r"""Re-check a saved retrieval evaluation report without trusting its summary.
 
-    python scripts\verify_phase3.py [path-to-report.json]      (default: newest in data\eval_reports\)
+    python scripts\verify_retrieval_report.py [path-to-report.json]      (default: newest in data\eval_reports\)
 
 Recomputes every mode's overall and per-category averages from the per-question records, confirms that each
 question's recorded ranking is consistent with its recorded metrics, and that no access-control leak was recorded.

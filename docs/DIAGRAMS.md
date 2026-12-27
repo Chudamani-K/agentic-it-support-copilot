@@ -1,8 +1,6 @@
 # Diagrams
 
-Mermaid diagrams (GitHub and most Markdown viewers draw them). Each one shows what the code does today; where the design and the
-code differ, the code is drawn. `PHASE1_ARCHITECTURE.md` is the original design and is superseded
-where the code differs.
+Mermaid diagrams (GitHub and most Markdown viewers draw them). Each one shows what the code does today.
 
 ## 1. System overview
 

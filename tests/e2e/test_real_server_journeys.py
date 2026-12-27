@@ -1,7 +1,7 @@
 """End-to-end journeys against a REAL server process (tests/e2e_server.py): real uvicorn, real socket, real SQLite, FAISS and
 checkpoint files, real multipart uploads, real process restarts and a real crash. The embedder, reranker and model are
 stand-ins (see e2e_helpers.py), so these tests prove that the SYSTEM routes, filters, stores, remembers and refuses correctly
-end to end. They say nothing about what Gemini answers (the live evaluation of Phase 8 does)."""
+end to end. They say nothing about what Gemini answers (the live answer evaluation, scripts/run_answer_eval.py, does)."""
 from __future__ import annotations
 
 import sqlite3

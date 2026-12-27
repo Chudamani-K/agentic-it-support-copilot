@@ -1,4 +1,4 @@
-"""Labeled set for the deterministic credential gate (docs/PHASE1_ARCHITECTURE.md §9.4). The set was written by the
+"""Labeled set for the deterministic credential gate. The set was written by the
 project author, so the reported precision/recall describe THIS set, not real-world traffic."""
 import pytest
 

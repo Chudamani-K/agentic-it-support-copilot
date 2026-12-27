@@ -1,7 +1,7 @@
 """Local FAISS dense index: exact inner-product search over L2-normalized vectors.
 
 FAISS stores only (integer vector_id -> vector). Text, metadata and access levels live in SQLite,
-which is the source of truth; this file is a rebuildable cache. See docs/PHASE1_ARCHITECTURE.md §17.
+which is the source of truth; this file is a rebuildable cache.
 
 Persistence: serialize_index -> temp file -> flush+fsync -> os.replace (atomic on the same volume).
 """
@@ -101,7 +101,7 @@ class FaissStore:
             return self.index.reconstruct(int(vector_id))
 
     def search_raw(self, query: np.ndarray, k: int) -> list[tuple[int, float]]:
-        """Plain nearest-neighbour search (no ACL, no canonical tie-breaking: Phase 3 adds both)."""
+        """Plain nearest-neighbour search (no ACL, no canonical tie-breaking: `retrieval/dense.py` adds both)."""
         query = np.ascontiguousarray(query, dtype=np.float32).reshape(1, -1)
         with self.lock:
             if self.index.ntotal == 0:

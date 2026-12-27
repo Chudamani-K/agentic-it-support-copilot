@@ -1,6 +1,6 @@
-"""Builds the LangGraph StateGraph (docs/PHASE1_ARCHITECTURE.md §3).
+"""Builds the LangGraph StateGraph.
 
-Without a MemoryService the graph is exactly the Phase 4 one. With one, three nodes are added:
+Without a MemoryService the graph has no memory nodes. With one, three nodes are added:
   START -> memory_command -> (command handled) audit_log | classify -> memory_retrieve -> private_retrieve ...
   ... validate_answer(passed) -> memory_write -> audit_log
 The credential gate runs inside `classify`, before any memory is read.

@@ -209,7 +209,7 @@ def test_secrets_and_tokens_use_the_secrets_module_never_random():
 
 
 SQL_METHODS = {"execute", "executemany", "executescript"}
-# SQL text that is built dynamically on purpose. Reviewed in Phase 9: every interpolated name below is produced only from constant
+# SQL text that is built dynamically on purpose. Reviewed: every interpolated name below is produced only from constant
 # SQL fragments and runs of "?" placeholders (`marks`), `AuthScope.sql()` / `Filters.sql()` (constants and placeholders; the values are
 # bound parameters) or constant column lists. Anything new must be reviewed the same way and added here.
 DYNAMIC_SQL_ALLOWED = {
@@ -255,7 +255,7 @@ def test_no_plain_http_to_external_services_and_no_hardcoded_hosts_other_than_lo
 # --------------------------------------------------------------------------------------------------- how the server is started
 def test_run_api_starts_uvicorn_safely():
     """One worker, loopback unless --allow-network, no X-Forwarded-For trust (a client could pick its own address and dodge the
-    sign-in limiter: found by the Phase 9 real-server test), no access log with the request line, no server banner."""
+    sign-in limiter), no access log with the request line, no server banner."""
     tree = ast.parse(read(ROOT / "scripts" / "run_api.py"))
     calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call) and dotted(n.func) == "uvicorn.run"]
     assert len(calls) == 1
@@ -277,7 +277,7 @@ def test_the_end_to_end_server_uses_the_same_uvicorn_options_as_the_real_one():
 def test_documented_limit_a_password_in_prose_without_a_marker_is_not_redacted():
     """KNOWN LIMIT, pinned so that the documentation changes if the behaviour does: the redactor looks for assignments
     ('password: X', 'password is X', 'pwd=X') and token shapes. 'asked for password X again' has no marker, so the value stays.
-    Found by the Phase 9 real-server sweep in a feedback comment. Treat data/ as sensitive."""
+    Seen in a feedback comment during a real-server sweep. Treat data/ as sensitive."""
     from copilot.secrets import redact_secrets
     text, count = redact_secrets("it asked for password Zq9!Rt7#sweepTest again")
     assert count == 0 and "Zq9!Rt7#sweepTest" in text

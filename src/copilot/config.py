@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / ".env",
         env_file_encoding="utf-8-sig",
-        extra="ignore",  # .env also holds keys for later phases (Gemini, Tavily)
+        extra="ignore",  # unknown variables in .env are ignored
     )
 
     # --- local storage (relative paths are resolved against the project root) ---
@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     app_db_path: Path = Path("data/app.db")
     faiss_index_dir: Path = Path("data/faiss")
     uploads_dir: Path = Path("data/uploads")
-    checkpoints_db_path: Path = Path("data/checkpoints.db")   # LangGraph conversation checkpoints (Phase 5)
+    checkpoints_db_path: Path = Path("data/checkpoints.db")   # LangGraph conversation checkpoints
 
     # --- embeddings ---
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
@@ -64,7 +64,7 @@ class Settings(BaseSettings):
     max_corrections: int = Field(1, ge=0, le=3)
     audit_store_query_text: bool = True             # False: only a hash and the length of the question are logged
 
-    # --- memory (Phase 5) ---
+    # --- memory ---
     history_window_messages: int = Field(10, ge=0, le=50)    # recent thread messages sent to the prompts
     history_store_cap: int = Field(100, ge=2)                # messages kept in a thread's checkpoint (older ones are dropped)
     memory_max_prompt_items: int = Field(8, ge=0, le=20)     # remembered facts put in the answer prompt
@@ -75,12 +75,12 @@ class Settings(BaseSettings):
     max_upload_mb: int = Field(20, ge=1)
     upload_allowed_extensions: tuple[str, ...] = ("pdf", "docx", "txt")
 
-    # --- HTTP API (Phase 6) ---
+    # --- HTTP API ---
     api_host: str = "127.0.0.1"
     api_port: int = Field(8000, ge=1, le=65535)
     log_level: str = "INFO"
     api_docs_enabled: bool = True                           # /docs and /openapi.json (demo convenience)
-    api_cors_origins: tuple[str, ...] = ()                  # off by default; Phase 7 sets the UI origin here
+    api_cors_origins: tuple[str, ...] = ()                  # off by default: no browser origin is allowed
     api_max_json_bytes: int = Field(65536, ge=1024)         # request body limit for every endpoint except the upload
     api_lock_timeout_s: float = Field(30.0, gt=0)           # how long a request waits for the single worker lock
     api_chat_per_minute: int = Field(20, ge=0)              # per user; 0 turns the limit off

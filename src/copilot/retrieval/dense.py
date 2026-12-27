@@ -3,9 +3,9 @@
 FAISS returns only (vector_id, score). Every candidate is verified against SQLite (document status
 `indexed`, access level, department, optional metadata filters) BEFORE it can leave this module.
 If too few candidates survive, the search is widened until enough are found or the index is exhausted,
-so the result equals a brute-force search over only the authorized vectors (docs §17.5).
+so the result equals a brute-force search over only the authorized vectors.
 
-Ordering is deterministic (docs §17.5.1): scores are quantized, then sorted by score descending and
+Ordering is deterministic: scores are quantized, then sorted by score descending and
 `vector_id` ascending. `brute_force_search` applies the same rule and is the test oracle.
 """
 from __future__ import annotations

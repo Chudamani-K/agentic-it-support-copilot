@@ -4,7 +4,7 @@ Dense embeddings blur exact tokens such as error codes (`GC-5003`, `0x80070643`)
 acronyms; BM25 captures them. The index for one scope is built only from chunks that scope may see,
 so a BM25 result can never contain an unauthorized chunk. Indexes are cached per scope and rebuilt
 lazily when `corpus_state.version` changes (any add / update / delete / reindex bumps it); a chat
-request never rebuilds an index that is still current. See docs/PHASE1_ARCHITECTURE.md §5.3.
+request never rebuilds an index that is still current.
 """
 from __future__ import annotations
 
