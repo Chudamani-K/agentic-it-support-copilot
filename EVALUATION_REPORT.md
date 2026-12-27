@@ -116,7 +116,7 @@ core 4). All are offline: they make no Gemini or Tavily calls, and `tests/live`,
 tests run the production API in a real server process with a rule-based stand-in model, a fake embedder and a fake reranker; they say
 **nothing about answer quality** or retrieval quality. The counts were recorded on the development tree, and the published repository
 collects exactly 1,384 tests. Edits made for publication touched docstrings in four test files and one expected file name in
-`tests/security/test_repo_hygiene.py`; afterwards only that file was run again (13 tests, all passed), not the full suite.
+`tests/security/test_repo_hygiene.py`. The full offline suite was rerun on Windows on 27 December 2026: 1,384 passed.
 
 ## 5. Limitations
 
