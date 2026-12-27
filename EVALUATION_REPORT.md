@@ -135,7 +135,7 @@ collects exactly 1,384 tests. Edits made for publication touched docstrings in f
 * **Code version and checks.** The headline runs (retrieval 2026-12-12, live answers 2026-12-15) were made on an earlier version of the
   code. Later changes touched DOCX extraction limits, one hash-call flag, the API server start-up options and `.env.example`; they did
   not change retrieval or the agent graph, and no live model was run after them. Each figure was compared with the stored run records
-  (the retrieval averages with `scripts/verify_retrieval_report.py`, internally consistent); the test suite and the live evaluations
+  (the retrieval averages with `scripts/verify_retrieval_report.py`, internally consistent); the live evaluations
   were not rerun for this report.
 
 ## 6. Reproducing
