@@ -58,6 +58,7 @@ flowchart TD
   gradee -->|"accepted, or internal evidence exists"| gen
   gradee -->|"all rejected, none internal"| abstain
   gen --> val["validate_answer<br/>citation and secret checks, then Gemini"]
+  gen -->|"nothing saved"| abstain
   val -->|"passed"| memw["memory_write<br/>only after a validated answer"]
   val -->|"failed, 1 correction left"| gen
   val -->|"failed again"| abstain

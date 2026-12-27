@@ -1,6 +1,6 @@
 # Agentic IT Support Copilot: the API and the Streamlit UI as two containers of one image.
 #
-# NOT RUN YET: written on a machine without Docker; checked only by static tests (tests/security/test_container_files.py).
+# Untested: not yet built or run.
 #
 #   docker compose build
 #   docker compose up -d

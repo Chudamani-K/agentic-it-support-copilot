@@ -1,7 +1,6 @@
 # Agentic IT Support Copilot: one image for both processes (the API and the Streamlit UI); compose.yaml picks the command.
 #
-# NOT BUILT OR RUN YET: the machine this was written on has no Docker. It is checked only by static tests
-# (tests/security/test_container_files.py).
+# Untested: not yet built or run.
 #
 #   docker compose build
 #   docker compose up -d
